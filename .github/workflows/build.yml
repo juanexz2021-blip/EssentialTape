@@ -1,1 +1,21 @@
+name: Build VST3
 
+on: [push, workflow_dispatch]
+
+jobs:
+  windows-vst3:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compilar
+        run: cmake --build build --config Release --target EssentialTape_VST3 --parallel
+
+      - name: Subir el plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: Essential-Tape-VST3-Windows
+          path: build/EssentialTape_artefacts/Release/VST3/Essential Tape.vst3
